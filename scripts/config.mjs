@@ -10,7 +10,7 @@ export const MODULE_ID = "sephrals-translator";
 export const TEMPLATES = `modules/${MODULE_ID}/templates`;
 
 /** The Foundry versions the module was verified against (see the self test). */
-export const TESTED_VERSIONS = {core: "14.370"};
+export const TESTED_VERSIONS = {core: "14.371"};
 
 /**
  * Read a setting of this module.
