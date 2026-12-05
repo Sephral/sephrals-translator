@@ -404,6 +404,14 @@
         "moreOne": "1 weiterer Text in der Prüfdatei.",
         "file": "Alle Notizen stehen in der angehängten Prüfdatei. Wer übersetzt hat, importiert sie mit Importieren."
       }
+    },
+    "Tips": {
+      "pick": "Klick auf das Fadenkreuz und dann auf einen Text in irgendeinem Fenster, schon öffnet sich seine Übersetzung.",
+      "openWindow": "Bei einem gewählten Text öffnet „Fenster öffnen“ das Fenster des Moduls, in dem er zu sehen ist.",
+      "useMe": "Wähle unter „Verwenden“ die Option „Immer, in meinem Foundry“, dann bleibt deine Übersetzung nach dem Schließen sichtbar.",
+      "review": "„Einreichung prüfen“ öffnet die Übersetzung von jemand anderem in den echten Fenstern, damit du sie dort beurteilst.",
+      "export": "„Exportieren“ speichert deinen Entwurf als Sprachdatei, die du aufheben oder weitergeben kannst.",
+      "chat": "Tippe /translate in den Chat, dann öffnet sich der Übersetzer, auch gleich mit Modul und Sprache."
     }
   }
 }

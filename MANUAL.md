@@ -181,6 +181,10 @@ The first translation of a module into a language is read by a reviewer, a secon
 
 Everything foreign (English, German, drafts, imported files, messages of the checks) is set with `textContent` or `.value`, never `innerHTML`. The Handlebars templates use `{{ }}` only. The merge into Foundry’s translations is the hardened one described above. The module makes no network requests: submitting opens Discord or GitHub in a new tab (`noopener`, `noreferrer`), and you attach the file yourself. It has no way to download texts from Sephral either: a translation reaches players only through the repository and a release.
 
+## Tips
+
+The translator window shows one quiet tip at a time about a feature you have not used yet (*Did you know?*), with *Show me*, *Next tip*, *Hide this tip* and *No tips*. Tips are kept in the browser per world. The client setting *Show tips* switches them off.
+
 ## Self test
 
 `api.runSelfTest()` checks the Foundry functions the module uses (dialogs, templates, saving a file), the checks library, the hash, the safe merge, the language code check, the module’s own language file and the draft storage. `TESTED_VERSIONS` in `scripts/config.mjs` holds the verified Foundry version.

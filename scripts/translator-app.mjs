@@ -10,6 +10,7 @@ import {listModules, needsText, progressOf, readLangFile, shipsLang, unavailable
 import {LivePreview} from "./preview.mjs";
 import {loadDraft, readDrafts, readShared, readUse, saveDraft, saveShared, saveUse} from "./store.mjs";
 import {SubmitApp} from "./submit-app.mjs";
+import {renderTip, tipUsed} from "./tips.mjs";
 import {restingTexts} from "./use.mjs";
 import {describeWhere, openWhereShown, placeBeside, renderCode} from "./where.mjs";
 import {openReview} from "./review-app.mjs";
@@ -138,6 +139,7 @@ export class TranslatorApp extends HandlebarsApplicationMixin(ApplicationV2) {
       this.ready = this.#enqueue(() => this.#begin());
     }
     else this.#enqueue(() => this.#paintAll());
+    renderTip(this.element.querySelector(".window-content"), MODULE_ID, {app: this});
   }
 
   /** @override */
@@ -402,7 +404,10 @@ export class TranslatorApp extends HandlebarsApplicationMixin(ApplicationV2) {
       ev.target.value = "";
       if ( file ) await this.#importFile(file);
     });
-    q("[data-stl=review]").addEventListener("click", () => q("[name=reviewFile]").click());
+    q("[data-stl=review]").addEventListener("click", () => {
+      tipUsed(MODULE_ID, "review");
+      q("[name=reviewFile]").click();
+    });
     q("[name=reviewFile]").addEventListener("change", async ev => {
       const [file] = ev.target.files;
       ev.target.value = "";
@@ -911,6 +916,7 @@ export class TranslatorApp extends HandlebarsApplicationMixin(ApplicationV2) {
     await saveUse(use);
     if ( worldChanged ) await saveShared(shared);
     trace.add("use", {module: id, lang, mode});
+    if ( mode !== "preview" ) tipUsed(MODULE_ID, "useMe");
     const now = this.useMode;
     this.reportLine = t(((now === "world") && !gm) ? "STL.Use.worldByGM" : `STL.Use.${now}Hint`);
     this.#paintReport();
@@ -1203,6 +1209,7 @@ export class TranslatorApp extends HandlebarsApplicationMixin(ApplicationV2) {
     }
     if ( !this.view.moduleId || !this.preview.mods.has(this.view.moduleId) ) return;
     this.picking = true;
+    tipUsed(MODULE_ID, "pick");
     this.element.querySelector("[data-stl=pick]")?.setAttribute("aria-pressed", "true");
     document.body.classList.add("stl-picking");
     this.reportLine = t("STL.Pick.start", {module: game.modules.get(this.view.moduleId)?.title ?? this.view.moduleId});
@@ -1309,6 +1316,7 @@ export class TranslatorApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const found = await openWhereShown(this.preview, id, row.key, button, pane.querySelector(".stl-state-text"));
     if ( (this.view.moduleId !== id) || (this.selectedRow?.key !== row.key) ) return;
     trace.add("openWindow", {module: id, key: row.key, how: found.how, kind: found.kind ?? null});
+    if ( found.how ) tipUsed(MODULE_ID, "openWindow");
     const text = found.message;
     this.#refreshState();
     if ( found.how ) pane.querySelector(".stl-state-text").textContent = text;
@@ -1358,6 +1366,7 @@ export class TranslatorApp extends HandlebarsApplicationMixin(ApplicationV2) {
     if ( !m || !this.view.lang ) return null;
     const out = exportFile(m.enObj, this.allRows());
     foundry.utils.saveDataToFile(out.text, "application/json", `${this.view.lang}.json`);
+    tipUsed(MODULE_ID, "export");
     this.reportLine = {head: t("STL.Report.exported", {count: out.keys, file: `${this.view.lang}.json`}),
       items: out.skipped.length ? [t("STL.Report.skipped", {count: out.skipped.length}), ...out.skipped.slice(0, 5)] : []};
     this.#paintReport();

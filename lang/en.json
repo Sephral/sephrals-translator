@@ -404,6 +404,14 @@
         "moreOne": "1 more in the review file.",
         "file": "All notes are in the attached review file. The translator imports it with Import."
       }
+    },
+    "Tips": {
+      "pick": "Click the crosshair, then click a text in any window, and its translation opens right away.",
+      "openWindow": "With a text chosen, \"Open window\" opens the window of the module that shows it.",
+      "useMe": "Under \"Use\" choose \"Always, in my Foundry\" to keep your translation after you close the translator.",
+      "review": "\"Review a submission\" opens another person's translation in the real windows, so you can judge it there.",
+      "export": "\"Export\" saves your draft as a language file you can keep or hand on.",
+      "chat": "Type /translate in the chat to open the translator, also with a module and a language."
     }
   }
 }

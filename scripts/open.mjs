@@ -2,7 +2,9 @@
  * Opening the translator: from the settings menu, the chat command /translate and the API.
  */
 
+import {MODULE_ID} from "./config.mjs";
 import {runtime} from "./debug.mjs";
+import {tipUsed} from "./tips.mjs";
 import {listModules} from "./modules.mjs";
 import {TranslatorApp} from "./translator-app.mjs";
 import {parseTranslateCommand} from "./translator-logic.mjs";
@@ -34,6 +36,7 @@ export async function openTranslator(options = {}) {
 export function onChatMessage(chatLog, message) {
   const command = parseTranslateCommand(message, listModules());
   if ( !command ) return;
+  tipUsed(MODULE_ID, "chat");
   openTranslator({module: command.module ?? undefined, lang: command.lang ?? undefined});
   return false;
 }

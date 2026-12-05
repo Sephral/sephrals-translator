@@ -2,6 +2,8 @@ import {MODULE_ID, TESTED_VERSIONS, setting} from "./config.mjs";
 import {registerDebug, runtime} from "./debug.mjs";
 import {saveDebugFile} from "./debug-file.mjs";
 import {registerHubModule} from "./hub.mjs";
+import {registerTips} from "./tips.mjs";
+import {translatorTips} from "./translator-tips.mjs";
 import {applyModuleLanguage} from "./language.mjs";
 import {onChatMessage, openTranslator} from "./open.mjs";
 import {noticeNewVersions, runSelfTest} from "./selftest.mjs";
@@ -20,6 +22,7 @@ function redraw() {
 
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  registerTips(MODULE_ID, translatorTips());
   registerSettings({
     language: value => changeLanguage(value, redraw),
     redraw,

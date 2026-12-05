@@ -33,6 +33,11 @@
   --stl-thumb: #111;
 }
 
+/* The tip line of the shared library sits above the shell, in line with its content */
+.stl-app .window-content > .sephral-tip {
+  margin: 8px 12px 0;
+}
+
 .stl-app .window-content {
   padding: 0;
   background: linear-gradient(180deg, var(--stl-paper) 0%, var(--stl-paper-2) 100%);
