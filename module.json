@@ -2,7 +2,7 @@
   "id": "sephrals-translator",
   "title": "Sephral’s Translator",
   "description": "Translate Sephral modules into your language and see every word live in the real windows while you type. Check, export and submit your translation.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "compatibility": {
     "minimum": 13,
     "verified": "14.371"
