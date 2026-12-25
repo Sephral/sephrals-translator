@@ -189,6 +189,16 @@ The translator window shows one quiet tip at a time about a feature you have not
 
 `api.runSelfTest()` checks the Foundry functions the module uses (dialogs, templates, saving a file), the checks library, the hash, the safe merge, the language code check, the module’s own language file and the draft storage. `TESTED_VERSIONS` in `scripts/config.mjs` holds the verified Foundry version.
 
+## Module tools
+
+When Sephral's modules bring more than two tools, one button in the token controls on the left collects them: *Sephral’s Module Tools* (grid icon). A click opens a small window that lists every tool by name, sorted into categories. With many modules it has a tab for each category, a search and the tools used last. It only shows what this user may use.
+
+The star behind a name keeps a tool in the bar, right below the button, and another click takes it out again. Every user decides this for themselves. Until then a few tools are chosen. Switches that show a state, for example a running recording, always stay in the bar, and so do the buttons of all other modules.
+
+Arrow keys move through the list, Enter opens a tool and Escape closes the window. With one or two tools there is no such button, and the modules keep their own buttons in the bar.
+
+This module is listed as *Translator*.
+
 ## Debug file
 
 For bug reports, the GM saves one file about all of Sephral’s modules in this world: `Save debug file` in the module settings, or `Save Debug File (Sephral’s Modules)` in the context menu of a chat message.

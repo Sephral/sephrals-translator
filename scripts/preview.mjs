@@ -310,7 +310,8 @@ export class LivePreview {
     });
 
     await time("controls", async () => {
-      if ( rxs && !shows(document.getElementById("scene-controls") ?? document.createElement("i")) ) return;
+      // The names of the tools stand in the bar or in the open menu "Module tools"
+      if ( rxs && !["scene-controls", "sephrals-menu"].some(id => shows(document.getElementById(id) ?? document.createElement("i"))) ) return;
       await ui.controls?.render({reset: true});
       report.controls = true;
     });
@@ -945,7 +946,7 @@ export class LivePreview {
           // a window drawn unseen must not take the focus (an open dropdown of the user would close)
           const focus = HTMLElement.prototype.focus;
           HTMLElement.prototype.focus = function(...args) {
-            if ( !this.closest?.(`${SELF}, .stl-app`) ) return;
+            if ( !this.closest?.(`${SELF}, .stl-app, #sephrals-menu`) ) return;
             return focus.apply(this, args);
           };
           let result;
